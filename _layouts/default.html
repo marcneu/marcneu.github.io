@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ page.lang | default: 'en' }}">
 
   {% include head.html %}
 
@@ -13,7 +13,6 @@
           </div>
           <h3 class="masthead-title">
             <a href="{{ site.baseurl }}/" title="Home">{{ site.title }}</a>
-            <small>{{ site.tagline }}</small>
           </h3>
         </div>
         <nav class="masthead-nav">

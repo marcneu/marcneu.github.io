@@ -1,0 +1,107 @@
+// Party Signup
+//
+// Form on the hidden /invite page
+
+.party-form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 28rem;
+  margin-bottom: var(--spacer);
+  font-size: 1.25rem;
+
+  label,
+  legend {
+    font-weight: 500;
+    color: var(--gray-800);
+  }
+
+  input[type="text"],
+  input[type="email"] {
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    color: var(--body-color);
+    background: var(--body-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    &:focus {
+      outline: none;
+      border-color: var(--link-color);
+    }
+  }
+
+  .party-options {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    border: 0;
+
+    legend {
+      margin-bottom: 0.5rem;
+      padding: 0;
+    }
+  }
+
+  .party-check {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 400;
+    color: var(--body-color);
+    cursor: pointer;
+
+    input {
+      width: 1.125rem;
+      height: 1.125rem;
+      margin: 0;
+      accent-color: var(--link-color);
+    }
+  }
+
+  button {
+    justify-self: start;
+    margin-top: 0.25rem;
+    padding: 0.5rem 1.25rem;
+    font: inherit;
+    font-weight: 500;
+    color: #fff;
+    background: var(--link-color);
+    border: 0;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: var(--link-hover-color);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+  }
+}
+
+.party-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1.5rem;
+  margin: 0 0 var(--spacer-2);
+  font-size: 1.25rem;
+
+  dt {
+    font-weight: 500;
+    color: var(--gray-800);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 300;
+  }
+}
+
+.message-error {
+  background-color: #ffe3e3;
+}

@@ -1,0 +1,126 @@
+---
+layout: default
+title: Geburtstagsfeier
+lang: de
+permalink: /invite/
+sitemap: false
+noindex: true
+---
+
+<article class="page party">
+  <h1 class="page-title">Einladung zu meinem 30. Geburtstag</h1>
+
+  <div id="party-no-code" class="message" hidden>
+    Für diese Seite brauchst du einen persönlichen Einladungslink. Bitte nutze den Link, den du bekommen hast.
+  </div>
+
+  <div id="party-signup" hidden>
+    <p class="lead">Liebend gerne würde ich meine 30. Umrundung um die Sonne mit dir feiern! Um etwas besser planen zu können, würde ich mich hier über deine Rückmeldung freuen. Die wichtigsten Eckdaten:</p>
+
+    <dl class="party-facts">
+      <dt>Was?</dt>
+      <dd>Weitere Infos folgen</dd>
+      <dt>Wann?</dt>
+      <dd>15. Mai 2027</dd>
+      <dt>Wo?</dt>
+      <dd>Amsterdam, Niederlande</dd>
+    </dl>
+
+    <form id="party-form" class="party-form">
+      <label for="party-name">Name</label>
+      <input id="party-name" name="name" type="text" autocomplete="name" required>
+
+      <label for="party-email">Email</label>
+      <input id="party-email" name="email" type="email" autocomplete="email" required>
+
+      <fieldset class="party-options">
+        <legend>Noch etwas?</legend>
+        <label class="party-check">
+          <input name="plusOne" type="checkbox">
+          Ich komme mit Begleitung
+        </label>
+        <label class="party-check">
+          <input name="needsBed" type="checkbox">
+          Ich benötige eine Unterkunft
+        </label>
+      </fieldset>
+
+      <button type="submit">Save the date</button>
+    </form>
+
+    <div id="party-status" class="message" role="status" hidden></div>
+  </div>
+</article>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+  (function () {
+    var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxJ8qwTk1OkBh7lOTM5QVaUipDX7leKO8Wupm0ldE7GrjeSNctVzCPpk8fRsq4lzE9KsQ/exec';
+
+    var noCode = document.getElementById('party-no-code');
+    var signup = document.getElementById('party-signup');
+    var form = document.getElementById('party-form');
+    var status = document.getElementById('party-status');
+    var button = form.querySelector('button');
+
+    function celebrate() {
+      if (typeof confetti !== 'function') return;
+      var end = Date.now() + 1500;
+      (function frame() {
+        confetti({ particleCount: 4, angle: 60, spread: 55, origin: { x: 0 }, disableForReducedMotion: true });
+        confetti({ particleCount: 4, angle: 120, spread: 55, origin: { x: 1 }, disableForReducedMotion: true });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+    }
+
+    function getCode() {
+      return decodeURIComponent(window.location.hash.slice(1)).trim();
+    }
+
+    function render() {
+      var hasCode = getCode() !== '';
+      noCode.hidden = hasCode;
+      signup.hidden = !hasCode;
+    }
+
+    function showStatus(text, isError) {
+      status.textContent = text;
+      status.classList.toggle('message-error', !!isError);
+      status.hidden = false;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      button.disabled = true;
+      status.hidden = true;
+
+      var body = new URLSearchParams({
+        code: getCode(),
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        plusOne: form.plusOne.checked ? 'yes' : 'no',
+        needsBed: form.needsBed.checked ? 'yes' : 'no'
+      });
+
+      fetch(ENDPOINT, { method: 'POST', body: body })
+        .then(function (response) { return response.json(); })
+        .then(function (result) {
+          if (result.ok) {
+            form.hidden = true;
+            showStatus('Danke, ' + form.name.value.trim() + '! Deine Anmeldung ist angekommen. Ich freue mich auf dich!');
+            celebrate();
+          } else {
+            showStatus('Das hat leider nicht geklappt. Bitte prüfe, ob du den Einladungslink genau so verwendest, wie du ihn bekommen hast.', true);
+            button.disabled = false;
+          }
+        })
+        .catch(function () {
+          showStatus('Da ist etwas schiefgelaufen. Bitte versuch es gleich noch einmal.', true);
+          button.disabled = false;
+        });
+    });
+
+    window.addEventListener('hashchange', render);
+    render();
+  })();
+</script>
