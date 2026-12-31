@@ -12,7 +12,7 @@
   label,
   legend {
     font-weight: 500;
-    color: var(--gray-800);
+    color: var(--heading-color);
   }
 
   input[type="text"],
@@ -93,12 +93,28 @@
 
   dt {
     font-weight: 500;
-    color: var(--gray-800);
+    color: var(--heading-color);
   }
 
   dd {
     margin: 0;
     font-weight: 300;
+  }
+}
+
+// Crop to the city centre and the lettering at the bottom of the poster
+.party-map {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: bottom;
+  margin: var(--spacer) 0 var(--spacer-2);
+
+  // Turn the white poster dark and let its background fade into the page
+  @media (prefers-color-scheme: dark) {
+    filter: invert(1);
+    mix-blend-mode: screen;
   }
 }
 
